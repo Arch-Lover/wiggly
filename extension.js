@@ -37,8 +37,7 @@ export default class WigglyExtension extends Extension {
             }
             if (this._history.check()) {
                 if (!this._effect.isWiggling) {
-                    this._effect.move(this._history.lastCoords.x, this._history.lastCoords.y);
-                    this._effect.magnify();
+                    this._effect.magnify(this._history.lastCoords.x, this._history.lastCoords.y);
                 }
             } else if (this._effect.isWiggling) {
                 this._effect.unmagnify();
@@ -101,6 +100,7 @@ export default class WigglyExtension extends Extension {
             [Field.HIDE, 'b', (r) => {this._effect.isHidden = r}],
             [Field.SIZE, 'i', (r) => {this._effect.cursorSize = r}],
             [Field.PATH, 's', (r) => {this._effect.cursorPath = r}],
+            [Field.TOP_LEFT_HOTSPOT, 'b', (r) => {this._effect.useTopLeftHotspot = r}],
             [Field.MAGN, 'i', (r) => {this._effect.magnifyDuration = r}],
             [Field.UMGN, 'i', (r) => {this._effect.unmagnifyDuration = r}],
             [Field.DLAY, 'i', (r) => {this._effect.unmagnifyDelay = r}],
