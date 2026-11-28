@@ -4,7 +4,6 @@ import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
-import Graphene from 'gi://Graphene';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -25,14 +24,13 @@ export default class Effect extends St.Icon {
         this.unmagnifyDelay = 0;
         this.isWiggling = false;
         this._isInTransition = false;
+        this.useTopLeftHotspot = false;
+        this._hasCustomIcon = false;
         this.cursor = new Cursor();
-        [this._hotX, this._hotY] = this.cursor.hot;
+        const [hotX, hotY] = this.cursor.hot;
         this._spriteSize = this.cursor.sprite ? this.cursor.sprite.get_width() : 24;
-
-        this._pivot = new Graphene.Point({
-            x: this._hotX / this._spriteSize,
-            y: this._hotY / this._spriteSize,
-        });
+        this._systemHotspot = [hotX / this._spriteSize, hotY / this._spriteSize];
+        this._hotspot = this._systemHotspot;
 
         // Timeout ID for removing delays
         this._unmagnifyDelayId = null;
@@ -45,13 +43,18 @@ export default class Effect extends St.Icon {
 
     set cursorPath(path) {
         this.gicon = Gio.Icon.new_for_string(path || GLib.build_filenamev([extensionDir(), 'icons', 'cursor.svg']));
+        this._hasCustomIcon = Boolean(path);
     }
 
     move(x, y) {
-        this.set_position(x - this._hotX * this._ratio, y - this._hotY * this._ratio);
+        const [hotX, hotY] = this._hotspot;
+        this.set_position(x - hotX * this.icon_size, y - hotY * this.icon_size);
     }
 
-    magnify() {
+    magnify(x, y) {
+        this._hotspot = this.useTopLeftHotspot && this._hasCustomIcon ? [0, 0] : this._systemHotspot;
+        this.set_pivot_point(...this._hotspot);
+        this.move(x, y);
         this.isWiggling = true;
         Main.uiGroup.add_child(this);
         if (this.isHidden) {
@@ -63,7 +66,6 @@ export default class Effect extends St.Icon {
             mode: Clutter.AnimationMode.EASE_IN_QUAD,
             scale_x: 1.0,
             scale_y: 1.0,
-            pivot_point: this._pivot,
         });
     }
 
@@ -86,7 +88,6 @@ export default class Effect extends St.Icon {
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD,
                 scale_x: 1.0 / this._ratio,
                 scale_y: 1.0 / this._ratio,
-                pivot_point: this._pivot,
                 onComplete: () => {
                     Main.uiGroup.remove_child(this);
                     if (this.isHidden) this.cursor.show();

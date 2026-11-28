@@ -10,6 +10,10 @@
     <key name="cursor-path" type="s">
       <default>""</default>
     </key>
+    <key name="top-left-hotspot" type="b">
+      <default>false</default>
+      <summary>Use the top-left hotspot for a custom cursor icon</summary>
+    </key>
     <key name="magnify-duration" type="i">
       <default>250</default>
     </key>

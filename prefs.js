@@ -90,6 +90,7 @@ export default class wigglyPreferences extends ExtensionPreferences {
                 [Field.HIDE, nSwitch('Hide Original Cursor', 'Hide the original cursor when magnified.')],
                 [Field.SIZE, nSpin('Cursor Size', 'Configure the size of the cursor.', 24, 16384, 1)],
                 [Field.PATH, nEntry('Cursor Icon Path')],
+                [Field.TOP_LEFT_HOTSPOT, nSwitch('Use Top-Left Hotspot', 'Align the top-left corner of the custom cursor image with the pointer position.')],
             ]),
             new PrefGroup('Cursor Effect', 'Configure the appearance of the cursor effect.', [
                 [Field.MAGN, nSpin('Magnify Duration', 'Configure the duration (ms) of the magnify animation.', 0, 10000, 1)],
