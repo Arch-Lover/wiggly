@@ -5,7 +5,8 @@ This is fork of wiggle as it was no longer maintained/updated.
 
 ## Installation
 
-After I published it in gnome extentions!
+[https://extensions.gnome.org/extension/8969/wiggly/
+](https://github.com/Arch-Lover/wiggly/blob/master/get-it-on-ego.svg)
 
 ## Screenshots
 
